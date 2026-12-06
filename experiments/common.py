@@ -15,6 +15,7 @@ from sklearn.ensemble import (BaggingClassifier, ExtraTreesClassifier,
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
 warnings.filterwarnings("ignore")
@@ -111,6 +112,24 @@ def build_group(tickers, **kw):
     return pd.concat([build(t, s, **kw) for t, s in tickers.items()]).sort_index()
 
 
+class RankingSVC(SVC):
+    """SVC whose predict_proba is a squashed decision score.
+
+    The scripts score models with ROC AUC, which only needs a ranking, so this avoids
+    SVC(probability=True) and its slow internal cross-validation. The outputs are not
+    calibrated probabilities.
+    """
+
+    def predict_proba(self, X):
+        p = 1 / (1 + np.exp(-self.decision_function(X)))
+        return np.column_stack([1 - p, p])
+
+
+def svm_rbf():
+    """RBF-kernel SVM: the classical twin of the quantum kernel model (QSVC)."""
+    return make_pipeline(StandardScaler(), RankingSVC(kernel="rbf", class_weight="balanced"))
+
+
 def lr():
     return make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=2000))
 
@@ -127,6 +146,7 @@ def all_models():
         "Gradient boosting": HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200,
                                                             min_samples_leaf=20, class_weight="balanced",
                                                             random_state=SEED),
+        "SVM (RBF kernel)": svm_rbf(),
         "Bagged LR": BaggingClassifier(lr(), n_estimators=100, bootstrap=True,
                                        random_state=SEED, n_jobs=-1),
         "Random subspace LR": BaggingClassifier(lr(), n_estimators=100, bootstrap=False,

@@ -1,17 +1,26 @@
 # quantum.py
 # Quantum machine learning models built with Qiskit.
 #
-# What this file needs to do:
-# 1. Reduce features to a small number (around 4 to 8), since each
-#    feature typically becomes one qubit. Use PCA or feature selection.
-# 2. Scale the reduced features to rotation angles (for example 0 to pi).
-# 3. Build a quantum support vector classifier (QSVC) using a feature map
-#    like ZZFeatureMap and a FidelityQuantumKernel. Build this one first.
-# 4. Later, build a variational quantum classifier (VQC): a feature map plus
-#    a trainable circuit like RealAmplitudes, trained with an optimizer.
-# 5. Run on a local simulator first. Real hardware comes later, if at all.
+# See src/README.md for what to copy from experiments/ and which
+# config.yaml settings to read.
 #
-# Models need the same fit() and predict_proba() interface as classical.py.
-# Quantum models are slow, so expect to subsample the data at first.
+# What this file needs to do:
+# 1. Use 4 features, one per qubit: vol_20d, vol_60d, ret_60d and
+#    hyg_ret_20d (config.yaml: quantum_features). These were the strongest
+#    features in experiments/.
+# 2. Standardize the features, then scale them to rotation angles (0 to pi).
+#    Fit the scaling on training rows only.
+# 3. Build a quantum support vector classifier (QSVC): encode each day with
+#    zz_feature_map (linear entanglement, 1 to 2 repeats), compute the kernel
+#    matrix with FidelityStatevectorKernel, and train
+#    sklearn's SVC(kernel="precomputed") on it. Build this one first.
+# 4. Run the same model with z_feature_map (no entanglement) as a check on
+#    whether the entanglement helps.
+# 5. Later, maybe build a variational quantum classifier (VQC): a feature map
+#    plus a trainable circuit like real_amplitudes, trained with an optimizer.
+# 6. Run on a local simulator first. Real hardware comes later, if at all,
+#    on a small sample of days, since each kernel entry is its own circuit.
+#
+# Models need the same interface as classical.py so evaluate.py can run them.
 #
 # Suggested function: get_quantum_models, returning a dict of name to model

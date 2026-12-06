@@ -1,6 +1,9 @@
 # run.py
 # Runs the whole pipeline in order with one command: python run.py
 #
+# See src/README.md for what to copy from experiments/ and which
+# config.yaml settings to read.
+#
 # What this file needs to do:
 # 1. Load config.yaml.
 # 2. Pull prices and macro data, and load the business sheet (data.py).

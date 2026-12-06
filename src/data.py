@@ -1,6 +1,9 @@
 # data.py
 # Loads every raw input the project uses. No cleaning or features here.
 #
+# See src/README.md for what to copy from experiments/ and which
+# config.yaml settings to read.
+#
 # What this file needs to do:
 # 1. Read config.yaml so tickers, dates, and file paths aren't hardcoded.
 # 2. Pull daily adjusted close prices and trading volume for each ticker
