@@ -6,8 +6,9 @@ worked: one pipeline (data, features, models, evaluation) that reads every
 decision from `config.yaml`. The final classical vs quantum comparison runs
 through `src/`, and `experiments/` stays as the record of what we tried and why.
 
-The files in `src/` currently describe what each step needs to do. Most of the
-working code already exists in `experiments/common.py`, so start there.
+`classical.py` and `quantum.py` already have working models that run on
+made-up data. The other files currently describe what each step needs to do.
+Most of that code already exists in `experiments/common.py`, so start there.
 
 ## What to move from experiments/
 
@@ -16,8 +17,8 @@ working code already exists in `experiments/common.py`, so start there.
 | `data.py` | `download_data.py`, `load_market()` | Read tickers, benchmarks and dates from `config.yaml` |
 | `prepare.py` | `build()`, `build_group()`, the feature lists (`BASE`, `PRICE`, `MARKET`, `EARN`) | Read the label settings from `config.yaml` |
 | `evaluate.py` | `walk_forward()`, `purge()`, `train_before()`, the `vol_20d` baseline | Read the number of periods and the horizon from `config.yaml`, and add the 4 metrics |
-| `classical.py` | `all_models()`, `lr()`, `svm_rbf()`, `RankingSVC` | Add a second RBF SVM on the 4 quantum features |
-| `quantum.py` | Nothing yet | Read the 4 feature names from `config.yaml` |
+| `classical.py` | Already has working models. Add the other models from `all_models()` if needed | Replace `demo_data()` with the real feature table |
+| `quantum.py` | Already has the QSVC | Read the 4 feature names from `config.yaml` and replace `demo_data()` |
 
 ## Settings to read from config.yaml, never hardcode
 

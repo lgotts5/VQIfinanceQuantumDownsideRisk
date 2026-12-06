@@ -36,16 +36,19 @@ What runs today:
   `experiments/README.md`. The short version: no model on price features
   alone beats ranking days by 20-day volatility, and adding market and macro
   features (SPY, SMH, IWO, HYG, VIX, 10-year yield) is the first change that
-  beat it in all 5 periods. An RBF-kernel SVM was added to these
-  experiments afterward and still needs a rerun.
+  beat it in all 5 periods. The experiments also include an RBF-kernel SVM,
+  the classical twin of the quantum kernel model.
+- `src/classical.py` and `src/quantum.py`: the classical models and the
+  quantum kernel SVM (QSVC), each runnable on its own with made-up data
+  (`python3 src/quantum.py`).
 
 What's planned:
 
-- The `src/` pipeline and `run.py`. These files currently describe what each
-  step needs to do. The code in `experiments/common.py` is the starting point.
-- The QSVC in `src/quantum.py`, on 4 features (`vol_20d`, `vol_60d`,
-  `ret_60d`, `hyg_ret_20d`), with the ZZ feature map and a Z feature map
-  check. It runs on a simulator first.
+- The rest of the `src/` pipeline (`data.py`, `prepare.py`, `evaluate.py`)
+  and `run.py`. These files currently describe what each step needs to do.
+  The code in `experiments/common.py` is the starting point.
+- Running the QSVC on the real data, on 4 features (`vol_20d`, `vol_60d`,
+  `ret_60d`, `hyg_ret_20d`), on a simulator first.
 
 ## How we score models
 
@@ -90,8 +93,8 @@ python experiments/03_feature_groups.py
 | `src/data.py` | Pulls prices and macro data, loads the business Excel sheet (planned) |
 | `src/prepare.py` | Builds the decline labels and model features (planned) |
 | `src/evaluate.py` | Walk-forward splits, metrics, quick charts (planned) |
-| `src/classical.py` | Classical models, including the RBF-kernel SVM (planned) |
-| `src/quantum.py` | Quantum kernel SVM (QSVC), with a VQC as a possible later step (planned) |
+| `src/classical.py` | Classical models, including the RBF-kernel SVM |
+| `src/quantum.py` | Quantum kernel SVM (QSVC), with a VQC as a possible later step |
 | `run.py` | Runs the pipeline end to end (planned) |
 
 The finance team's spreadsheet goes in `data/business/business_data.xlsx`.
