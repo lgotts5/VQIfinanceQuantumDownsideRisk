@@ -7,6 +7,6 @@ openpyxl
 yfinance
 lxml
 qiskit
-qiskit-machine-learning
+qiskit-machine-learning>=0.9
 # Pin exact versions once everyone has a working install:
 #   pip freeze > requirements.txt
