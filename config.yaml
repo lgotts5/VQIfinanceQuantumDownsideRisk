@@ -1,5 +1,4 @@
 # Central settings. Change decisions here, not inside the code.
-# Placeholder values below are pending team decisions (see Start Here tab).
 
 tickers: [IONQ, RGTI, QBTS, QUBT]
 
@@ -12,9 +11,9 @@ start_date: "2021-01-01"
 end_date: null            # null means today
 
 label:
-  horizon_days: 30        # trading days
-  drop_threshold: 0.20    # 0.20 means a 20% decline
-  rule: end_of_window     # end_of_window or any_point
+  horizon_days: 10        # trading days
+  drop_threshold: 0.10    # 0.10 means a 10% decline
+  rule: any_point         # any_point or end_of_window
 
 # FRED series IDs (no API key needed)
 macro_series:
@@ -26,5 +25,6 @@ macro_series:
 business_sheet: data/business/business_data.xlsx
 
 evaluation:
-  n_splits: 4
+  n_splits: 5             # walk-forward test periods
   quantum_features: 4     # qubits used by the quantum models
+  quantum_feature_names: [vol_20d, vol_60d, ret_60d, hyg_ret_20d]

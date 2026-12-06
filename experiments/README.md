@@ -6,6 +6,14 @@ and which kinds of features improve the scores.
 
 They're standalone and don't change `src/`.
 
+## Purpose of this folder
+
+This folder is for prototypes: quick scripts to test an idea and see whether it works.
+Each script hardcodes its own settings. What works here gets moved into `src/`, the final
+pipeline that reads every decision from `config.yaml`. This folder then stays as the record
+of what we tried and why. See `src/README.md` for what to move and how to keep the two
+consistent.
+
 ## How to run
 
 From the repo root, with the project's requirements installed:
@@ -25,7 +33,7 @@ slightly if Yahoo revises past prices.
 
 - **Label:** 1 if the stock closes at least 10% below today's close at any point in the next
   10 trading days, as in the notebook. Experiment 3 also uses 20% within 30 trading days.
-  Both use the "any point" rule. `config.yaml` currently says `end_of_window`.
+  Both use the "any point" rule, which `config.yaml` now matches.
 - **Stocks:** IONQ, RGTI, QBTS, QUBT. Each starts after its SPAC merger or Nasdaq listing,
   so flat pre-merger prices are excluded.
 - **Score:** ROC AUC, the chance a model ranks a day that preceded a decline above a day
@@ -37,6 +45,10 @@ slightly if Yahoo revises past prices.
   A model that can't beat it hasn't learned anything beyond "volatile stocks fall more".
 
 ## Results
+
+An SVM with an RBF kernel (`svm_rbf()` in `common.py`) was added after these results were
+recorded. It's the classical twin of the quantum kernel model. Rerun `01_model_comparison.py`
+and `03_feature_groups.py` to see its scores.
 
 ### 1. Model suggestions (`01_model_comparison.py`)
 

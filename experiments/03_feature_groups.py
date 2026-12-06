@@ -12,7 +12,8 @@ from sklearn.metrics import roc_auc_score
 
 from common import ALL, BASE, EARN, MARKET, PRICE, QUANTUM, build_group, models, train_before, walk_forward
 
-NAMES = {"LR": "Logistic regression", "RF": "Random forest", "GB": "Gradient boosting"}
+NAMES = {"LR": "Logistic regression", "RF": "Random forest", "GB": "Gradient boosting",
+         "SVM": "SVM (RBF kernel)"}
 SETS = {"base 5": BASE, "+ price history": BASE + PRICE, "+ market/macro": BASE + MARKET,
         "+ earnings": BASE + EARN, "all": ALL}
 
