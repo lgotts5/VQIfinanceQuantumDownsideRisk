@@ -5,6 +5,7 @@ matplotlib
 pyyaml
 openpyxl
 yfinance
+lxml
 qiskit
 qiskit-machine-learning
 # Pin exact versions once everyone has a working install:
